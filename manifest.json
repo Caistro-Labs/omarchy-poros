@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "caistro.poros",
+  "name": "Poros",
+  "version": "1.0.3",
+  "author": "Caistro Labs",
+  "license": "Apache-2.0",
+  "description": "Start, watch and stop Poros runs from the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "barWidget": {
+    "displayName": "Poros",
+    "category": "Development",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  },
+  "entryPoints": {
+    "barWidget": "Poros.qml"
+  }
+}
