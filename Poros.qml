@@ -119,13 +119,23 @@ Panel {
       detail: plan.steps + " steps · " + plan.seq_len + " tokens · " + plan.rows + " rows",
       steps: plan.steps,
       button: ask ? ask.choices[0].label : "Start",
-      command: ask ? ask.choices[0].command : (check.next || [])[0] || ""
+      command: ask ? ask.choices[0].command : (check.next || [])[0] || "",
+      flags: ask ? ask.choices[0].value.split(" ") : []
     }
   }
 
+  // Start runs this form's own train command, never a command string: the answer adds only
+  // confirmation flags Poros defines (cli/questions.py OVERRIDES), each its own argument
+  readonly property var confirms: ["--download", "--yes", "-y", "--force", "--overwrite",
+                                   "--allow-unvalidated", "--unvalidated", "--trust-remote-code"]
   function start() {
     if (!verdict.command || starting.running) return
-    starting.command = ["sh", "-c", verdict.command]
+    var flags = verdict.flags.filter(function(f) { return f !== "" })
+    if (flags.some(function(f) { return confirms.indexOf(f) < 0 })) {
+      started = "Poros asked for something this panel can't confirm: run it in a terminal"
+      return
+    }
+    starting.command = trainArgs().concat(flags)
     starting.running = true
   }
   function stop(id) {
@@ -222,9 +232,6 @@ Panel {
   }
   Process {
     id: starting
-    // the command Poros gave, whole; its `poros` is this one
-    environment: ({ PATH: (root.poros.indexOf("/") < 0 ? "" : root.poros.replace(/\/[^\/]*$/, "") + ":")
-                          + Quickshell.env("PATH") })
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {

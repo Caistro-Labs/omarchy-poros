@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "caistro.poros",
   "name": "Poros",
-  "version": "1.0.3",
+  "version": "1.0.3.1",
   "author": "Caistro Labs",
   "license": "Apache-2.0",
   "description": "Start, watch and stop Poros runs from the bar",
